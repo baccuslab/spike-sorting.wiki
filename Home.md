@@ -4,4 +4,4 @@
 
 * Matlab
 * Extract
-* [Data file format](https://github.com/baccuslab/spikesorting/wiki/data-file-format)
+* [Data file format](http://github.com/baccuslab/spike-sorting/wiki/data-file-format)
