@@ -22,29 +22,29 @@ Our files contain data from either the MCS or Hidens array systems. These system
 
 ### Common components
 
-* A single root group is defined, "/".
-* A single dataset with the raw voltage data is stored in "/data". This contains the actual raw data values recorded, in whatever bit-width the system defines. This data _must_ be formatted as a 2-dimensional array, shaped as `nchannels`-by-`nsamples`.
+* A single root group is defined, `"/"`.
+* A single dataset with the raw voltage data is stored in `"/data"`. This contains the actual raw data values recorded, in whatever bit-width the system defines. This data _must_ be formatted as a 2-dimensional array, shaped as `nchannels`-by-`nsamples`.
 * The data must have the following attributes, and must be the following data types
-    * "date": a string formatted as "ddd, MMM dd, yyyy"
-    * "time": a string formatted as "h:mm:ss AP"
-    * "sample-rate": 4-byte IEEE floating point, giving the sample rate of the data
-    * "gain": 4-byte IEEE floating point, giving the gain of the analog-digital conversion
-    * "offset": 4-byte IEEE floating point, giving offset of analog-digital conversion
-    * "array": a string identifying the array on which data was recorded (e.g., "hidens", "hexagonal", etc)
+    * `"date"`: a string formatted as `"ddd, MMM dd, yyyy"`
+    * `"time"`: a string formatted as `"h:mm:ss AP"`
+    * `"sample-rate"`: 4-byte IEEE floating point, giving the sample rate of the data
+    * `"gain"`: 4-byte IEEE floating point, giving the gain of the analog-digital conversion
+    * `"offset"`: 4-byte IEEE floating point, giving offset of analog-digital conversion
+    * `"array"`: a string identifying the array on which data was recorded (e.g., "hidens", "hexagonal", etc)
     
 ### MCS components
 
 In addition to the common components, HDF5 files recorded from the MCS arrays also have the following:
 
-* "room": a string indicating the room in which data is recorded
-* "bin-file-version", "bin-file-type": unsigned 32-bit integers, only kept for compatibility with old AIB formats
+* `"room"`: a string indicating the room in which data is recorded
+* `"bin-file-version"`, `"bin-file-type"`: unsigned 32-bit integers, only kept for compatibility with old AIB formats
 
 ### Hidens components
 
-* "configuration": At the moment, this is a complicated record-array. It contains one entry for each channel from which data is recorded. Each entry is a 5-tuple, which contains the following information about the electrode connected to the given channel
-    * "xpos" (unsigned 32-bit integer): The X position in microns of the electrode on the array
-    * "ypos" (unsigned 32-bit integer): The Y-position in microns of the electrode on the array
-    * "x" (unsigned 16-bit integer): The X-index of the electrode
-    * "y" (unsigned 16-bit integer): The Y-index of the electrode
-    * "label" (string): A label that the Hierlemann group assigns to each electrode
+* An attribute of the dataset `"/data"`, called `"configuration"`: At the moment, this is a complicated record-array. It contains one entry for each channel from which data is recorded. Each entry is a 5-tuple, which contains the following information about the electrode connected to the given channel
+    * `"xpos"` (unsigned 32-bit integer): The X position in microns of the electrode on the array
+    * `"ypos"` (unsigned 32-bit integer): The Y-position in microns of the electrode on the array
+    * `"x"` (unsigned 16-bit integer): The X-index of the electrode
+    * `"y"` (unsigned 16-bit integer): The Y-index of the electrode
+    * `"label"` (string): A label that the Hierlemann group assigns to each electrode
 
