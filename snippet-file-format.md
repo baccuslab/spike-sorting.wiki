@@ -1,6 +1,6 @@
 # Snippet file format
 
-Snippets are small sections of raw data traces that are either candidate spikes, or noise segments used to cluster and sort true spikes. These are found and written to disk with the `extract` [command-line tool](https://github.com/baccuslab/spike-sorting/extract). This document describes the format of the HDF files to which snippets are saved.
+Snippets are small sections of raw data traces that are either candidate spikes, or noise segments used to cluster and sort true spikes. These are found and written to disk with the `extract` [command-line tool](https://github.com/baccuslab/spike-sorting/tree/master/extract). This document describes the format of the HDF files to which snippets are saved.
 
 ## Channel groups
 
