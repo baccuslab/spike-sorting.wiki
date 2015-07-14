@@ -54,4 +54,5 @@ $ h5ls --recursive 2015-01-27a.snip
 ...
 /channel-063/spike-snippets Dataset {19628, 35}
 /channels                Dataset {60}
+/thresholds              Dataset {60}
 ```
