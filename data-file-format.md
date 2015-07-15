@@ -25,8 +25,7 @@ Our files contain data from either the MCS or Hidens array systems. These system
 * A single root group is defined, `"/"`.
 * A single dataset with the raw voltage data is stored in `"/data"`. This contains the actual raw data values recorded, in whatever bit-width the system defines. This data _must_ be formatted as a 2-dimensional array, shaped as `nchannels`-by-`nsamples`.
 * The data must have the following attributes, and must be the following data types
-    * `"date"`: a string formatted as `"ddd, MMM dd, yyyy"`
-    * `"time"`: a string formatted as `"h:mm:ss AP"`
+    * `"date"`: a string date, formatted in [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) format, with resolution down to the second. I.e., with format string `"%Y-%m-%dT%H:%M:%S"`.
     * `"sample-rate"`: 4-byte IEEE floating point, giving the sample rate of the data
     * `"gain"`: 4-byte IEEE floating point, giving the gain of the analog-digital conversion
     * `"offset"`: 4-byte IEEE floating point, giving offset of analog-digital conversion
@@ -41,10 +40,18 @@ In addition to the common components, HDF5 files recorded from the MCS arrays al
 
 ### Hidens components
 
-* An attribute of the dataset `"/data"`, called `"configuration"`: At the moment, this is a complicated record-array. It contains one entry for each channel from which data is recorded. Each entry is a 5-tuple, which contains the following information about the electrode connected to the given channel
-    * `"xpos"` (unsigned 32-bit integer): The X position in microns of the electrode on the array
-    * `"ypos"` (unsigned 32-bit integer): The Y-position in microns of the electrode on the array
-    * `"x"` (unsigned 16-bit integer): The X-index of the electrode
-    * `"y"` (unsigned 16-bit integer): The Y-index of the electrode
-    * `"label"` (string): A label that the Hierlemann group assigns to each electrode
+Data files recorded from the Hidens array have an additional group, called `"/configuration"`. This contains 6 datasets which together define the configuration of the array during the recording. Each of these is defined as follows, letting `n` be the total number of possible electrodes (126 currently), and `k` be the number of __electrodes connected to data channels__, i.e., from which data is actively being recorded.
+
+* `"/configuration/xpos"`: shape `{k}`
+    * The x-position, in microns, of the connected electrodes
+* `"/configuration/ypos"`: shape `{k}`
+    * The y-position, in microns, of the connected electrodes
+* `"/configuration/x"`: shape `{k}`
+    * The x-index of the the connected electrodes
+* `"/configuration/y"`: shape `{k}`
+    * The y-index of the connected electrodes
+* `"/configuration/label"`: shape `{k}`
+    * A single character label associated with each electrode
+* `"/configuration/channels"`: shape `{n}`
+    * The electrode index of each channel. This is a number on the interval `[0, 11016)` if the channel is actually connected to an electrode, and is that electrode's linear index. It is `-1` if the channel is not connected to an electrode.
 
