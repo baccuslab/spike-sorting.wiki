@@ -11,6 +11,8 @@ Files are stored in a format called [Hierarchical Data Format version 5](http://
 * [Matlab](http://www.mathworks.com/help/matlab/hdf5-files.html)
 * [Igor](http://www.wavemetrics.com/products/igorpro/dataaccess/hdf5.htm)
 
+Additionally, there are standalone apps that provide a graphical interface for browsing HDF5 files. For example, check out the cross-platform [HDF View](https://www.hdfgroup.org/products/java/hdfview/) application.
+
 ## File structure
 
 HDF5 files are organized similar to a file system, in that they are hierarchical. Data is organized into "groups", which are analogous to folders, and "datasets", which contain actual data (stored as arrays). Files, groups, and datasets can all have "attributes", which are arbitrary metadata associated with the given object.
@@ -54,4 +56,3 @@ Data files recorded from the Hidens array have an additional group, called `"/co
     * A single character label associated with each electrode
 * `"/configuration/channels"`: shape `{n}`
     * The electrode index of each channel. This is a number on the interval `[0, 11016)` if the channel is actually connected to an electrode, and is that electrode's linear index. It is `-1` if the channel is not connected to an electrode.
-
