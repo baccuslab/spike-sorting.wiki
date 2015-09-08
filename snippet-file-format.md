@@ -4,11 +4,11 @@ Snippets are small sections of raw data traces that are either candidate spikes,
 
 ## Thresholds and channels
 
-The root group contains two datasets. `"/thresholds"` gives the threshold value used when extracting spikes from each channel. `"/channels"` lists the actual channel indices from which data was extracted.
+The root group contains two datasets. `"/thresholds"` gives the threshold value used when extracting spikes from each channel. `"/extracted-channels"` lists the actual channel indices from which data was extracted. Note that these are indices into the channels of the `"/data"` dataset from the original raw data file, not the true channel numbers.
 
 ## Channel groups
 
-For each channel from which snippets are extracted, there exists a corresponding group in the HDF file. Groups are named `"channel-<num>"`, where the number is a 3-digit, `0`-padded number indicating the actual channel from which data was extracted.
+For each channel from which snippets are extracted, there exists a corresponding group in the HDF file. Groups are named `"channel-<num>"`, where the number is a 3-digit, `0`-padded number indicating the index of the channel in the `"/data"` dataset from the original raw data file.
 
 ## Channel datasets
 
