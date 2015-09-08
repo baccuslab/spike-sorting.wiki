@@ -4,7 +4,7 @@ Snippets are small sections of raw data traces that are either candidate spikes,
 
 ## Thresholds and channels
 
-The root group contains two datasets. `"/thresholds"` gives the threshold value used when extracting spikes from each channel. `"/extracted-channels"` lists the actual channel indices from which data was extracted. Note that these are indices into the channels of the `"/data"` dataset from the original raw data file, not the true channel numbers.
+The root group contains two datasets. `"/thresholds"` gives the threshold value used when extracting spikes from each channel. `"/extracted-channels"` lists the actual channel indices (0-based) from which data was extracted. Note that these are indices into the channels of the `"/data"` dataset from the original raw data file, not the true channel numbers.
 
 ## Channel groups
 
