@@ -32,6 +32,10 @@ Our files contain data from either the MCS or Hidens array systems. These system
     * `"gain"`: 4-byte IEEE floating point, giving the gain of the analog-digital conversion
     * `"offset"`: 4-byte IEEE floating point, giving offset of analog-digital conversion
     * `"array"`: a string identifying the array on which data was recorded (e.g., "hidens", "hexagonal", etc)
+
+Note that, after running the `extract` tool on the data file, it will be updated to include a new
+attribute of the `data` dataset. This is called `channel-means`, and gives the means of each
+channel's raw data from which snippets were extracted (not all channels).
     
 ### MCS components
 
